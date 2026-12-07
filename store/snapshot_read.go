@@ -151,6 +151,10 @@ type Goal struct {
 }
 
 // Goals returns planID's live categories that have a target, by group and name.
+// A category in a hidden or deleted group is left out, the same rule
+// classify.Eligible applies: hiding a group is how a plan retires its
+// categories, and a retired target isn't a live goal. A category's own hidden
+// flag is reported (Hidden), not filtered; its own deleted flag drops it.
 func (d *DB) Goals(ctx context.Context, planID string) ([]Goal, error) {
 	rows, err := d.r.QueryContext(ctx, `
 SELECT c.id, c.name, COALESCE(g.name, ''), c.hidden, c.balance, c.budgeted, c.goal_type, c.goal_target,
@@ -160,6 +164,7 @@ SELECT c.id, c.name, COALESCE(g.name, ''), c.hidden, c.balance, c.budgeted, c.go
 FROM categories c
 LEFT JOIN category_groups g ON g.plan_id = c.plan_id AND g.id = c.category_group_id
 WHERE c.plan_id = ? AND c.deleted = 0 AND c.goal_type IS NOT NULL AND c.goal_type != ''
+  AND COALESCE(g.hidden, 0) = 0 AND COALESCE(g.deleted, 0) = 0
 ORDER BY lower(COALESCE(g.name, '')), lower(c.name), c.id`, planID)
 	if err != nil {
 		return nil, fmt.Errorf("store: goals: %w", err)
