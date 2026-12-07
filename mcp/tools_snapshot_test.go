@@ -71,6 +71,7 @@ func seedSnapshot(t *testing.T, o Options) {
 		if err := t.UpsertCategoryGroups(planID, []store.CategoryGroup{
 			{ID: "g-every", Name: "Everyday"}, {ID: "g-house", Name: "Housing"}, {ID: "g-save", Name: "Savings"},
 			{ID: "g-int", Name: "Internal Master Category", Internal: true},
+			{ID: "g-retired", Name: "Retired", Hidden: true},
 		}); err != nil {
 			return err
 		}
@@ -87,6 +88,8 @@ func seedSnapshot(t *testing.T, o Options) {
 				GoalOverallFunded: i64(3000000), GoalOverallLeft: i64(0), GoalSnoozedAt: &snoozed},
 			{ID: "cat-gone", CategoryGroupID: "g-save", Name: "Old Goal", GoalType: ptr("TB"), GoalTarget: i64(1000),
 				GoalOverallLeft: i64(1000), Deleted: true},
+			{ID: "cat-retired", CategoryGroupID: "g-retired", Name: "Old Trip", GoalType: ptr("TB"), GoalTarget: i64(5000),
+				GoalOverallLeft: i64(5000)},
 		}); err != nil {
 			return err
 		}
