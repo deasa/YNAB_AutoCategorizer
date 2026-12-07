@@ -32,8 +32,8 @@ Updated: 2026-12-06 by sup (seventh session; M3-rebuild merged)
 ## Tasks
 | ID | Status (todo/active/review/fix/merged/blocked) | Pane | Branch | Review | Notes |
 |---|---|---|---|---|---|
-| M3-notes | review | w1:p4P (tab build) b-m3-notes | t/M3-notes | rev-notes (Claude, w1:p4R) | rebuild F2: drop YNAB-note fallback in Candidates; `Needs a job!` internal; started 2026-12-06; merge, deploy with F1 on rebuild day |
-| M3-goals | review | w1:p4Q (tab build) b-m3-goals | t/M3-goals | rev-goals (Claude, w1:p4S) | rebuild F7: get_goals leaves out categories in hidden groups; started 2026-12-06; deploy with F1 |
+| M3-notes | merged | — | — | rev-notes (Claude) PASS (3 low: SetAsides name now misleading; no llm note test; pre-existing gofmt in pipeline.go) | merged 2026-12-07 (478ce65): rebuild F2, no YNAB-note fallback, `Needs a job!` internal. Candidates hash changes → current calibration stops applying (safe: auto falls back to dry_run). Deploy with F1 on rebuild day |
+| M3-goals | merged | — | — | rev-goals (Claude) PASS (1 low: an orphan category with no group row still returned) | merged 2026-12-07 (b87e2ae): rebuild F7, Goals leaves out hidden/deleted groups. Deploy with F1 on rebuild day |
 | M3-rebuild | merged | — | — | rev (Claude) PASS after 2 fixes (1 optional low: H2 should say every category in a group H5 hides, e.g. Talk About) | merged 2026-12-06 (1d29e67): docs/build/reports/M3-rebuild.md, deploy/restructure/csp-2026-12.json (66 changes, dry run clean). Recommends option A in place. Awaiting Brendan (BA-28) |
 | blind | done | closed 2026-12-06 | — (~/dev/finbot-blind) | — | clean-room category design from category-stripped CSV; deliverables PROPOSAL.md + assignments.csv; DONE 2026-11-23: 19 categories, 1,742 outflow lines placed (high 1,271 / med 288 / low 183); rev 2 done (fixed 52%, inv 12% on-budget, savings 23%, guilt-free 13%); rev 3 for ANSWERS-2.md, signal `DONE blind-3` |
 | M3-jevctx | merged | — | — | rev (Claude) PASS | Brendan 2026-11-23: research CSP budgets; audit everything sent to Jev for holes; propose Jev-optimized list + a 200+ label session plan (he'll label by hand for calibration) |
