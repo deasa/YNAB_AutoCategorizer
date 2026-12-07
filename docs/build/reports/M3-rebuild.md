@@ -22,21 +22,24 @@ explicit go on the exact printed list. Nothing has been applied.
 5. **Auto insurance (no action needed unless you disagree).** `Auto - Insurance` has a target of $766 by 2027-02-11,
    which looks like one 6-month premium. History shows about $1,300 in February and $800 in August. The new Auto
    repairs & expenses target of $350/mo was set from that history, so it already covers insurance.
-6. **Subscriptions & fees at $225/mo (no action needed).** The retired subscription targets come to about $100/mo:
-   Amazon Prime $149.08 by Aug, Disney+ $171.91 by Aug, domains $12 by Jul (about $28/mo together), plus about $72/mo
-   of monthly ones. $225 also covers card fees and interest, and matches the $221/mo seen in history.
+6. **Subscriptions & fees at $225/mo (no action needed).** The retired subscription targets come to about $84/mo:
+   Spotify, Canva and Google One at $55.95/mo together, plus Amazon Prime $149.08 by Aug, Disney+ $171.91 by Aug and
+   domains $12 by Jul (about $28/mo together). Adding Subs - YNAB ($16.10/mo), which is renamed into Subscriptions &
+   fees rather than retired, brings it to about $100/mo. $225 also covers card fees and interest, and matches the $221/mo seen in history.
 7. **Categories with no clear home** (§2, flagged): emergency preparedness and tech/computer replacement go to
    Household & personal care. Medical & dental (savings) goes to Medical & therapy, and its $2,500 goal is dropped.
    Confirm.
 
-*Correction (fix 1):* the first version of this report misread YNAB's milliunits as cents in decisions 4–7 and
-hand step H2, so every target and balance quoted there was 10 times too high. The figures above and in §4 are now
-taken from the restructure dry run's own output.
 8. **The two fun-money buckets** are named after people, and this repo keeps names out of its files. So the spec leaves
    them alone, and you rename them by hand in YNAB (hand step H1). If you'd rather the spec do it, pick names without
    people's names (for example "Fun money 1" and "Fun money 2").
 9. **Delete `deploy/restructure/csp-2026-11.json` and `csp-2026-11b.json`.** `csp-2026-12.json` replaces both, and
    neither was ever applied. BA-27 (approve 11b) closes as superseded.
+
+*Correction (fix 1):* the first version of this report misread YNAB's milliunits as cents in decisions 4–7 and
+hand step H2, so every target and balance quoted there was 10 times too high. The target figures in decisions 4–7
+and §4 now come from the restructure dry run's output. The balances in H2 come from MCP `get_goals` on 2026-12-06,
+since the dry run prints no balances.
 
 ## 1. The final list
 
@@ -228,9 +231,16 @@ the day you apply: the count must still be 66, or the difference explained.
 
 **Hand steps in YNAB the format can't express** (after `--apply`, before finbot's next policy deploy):
 - H1. Rename each `Fun - ‹adult› Under The Radar` to `‹adult› fun money`, and set its target to $150/mo.
-- H2. Cover December's overspending before hiding anything. On 2026-12-06: Discretionary −$185.92 and Home - Cell
-  Phone −$16.46, both being retired. Travel (−$215.00), Auto repairs & expenses (−$68.73), Lessons (−$34.38) and
-  Utilities (−$13.11) keep their balances.
+- H2. **Rule:** before hiding anything (H5), go through every category that is moving to `Retired`, plus the six
+  birthday categories in `Savings Goals`. Cover each negative Available from Ready to Assign until it is $0. Read the
+  balances in YNAB on the day: they change daily, and the list below isn't complete.
+  *Example only, from MCP `get_goals` on 2026-12-06 (it lists only categories that have targets, so target-less ones
+  such as Shopping or Household & Kids may be overspent too):* retired and overspent: Discretionary −$185.92, Home -
+  Highland City Utilities −$196.84, Wise - Medical & Dental −$77.64, Home - Internet −$64.99, Subs - Spotify −$23.63,
+  Subs - Google One −$21.48, Home - Cell Phone −$16.46. Kept, and overspent (they keep their balances; cover them as
+  usual): Home - Mortgage −$2,666.94, Fun - Next Trip (Travel) −$215.00, Home - Improvement / Maintenance −$212.54,
+  the first fun-money bucket −$155.35, Auto - Repairs and Expenses −$68.73, Holiday - Christmas −$42.96, Home - Kids
+  Classes (Lessons) −$34.38, Subs - YNAB −$16.10, Home - Electric (Utilities) −$13.11.
 - H3. Remove the targets on the 22 retired categories the dry run lists under "Check in YNAB" (the API can't clear
   one), and on the six birthday categories in `Savings Goals`.
 - H4. Check the target types. The API sets an amount and a date, not the cadence. Irregular buffer: $150/mo up to

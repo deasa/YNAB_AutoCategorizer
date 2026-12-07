@@ -115,3 +115,13 @@ Guilt-Free (Guilt-free spending, Brendan fun money, Hilarie fun money).
   - Also fixed (not in the review): the first report misread milliunits, so every target and balance in decisions
     4–7 and H2 was 10 times too high. Corrected from the dry-run output. Decisions 5 and 6 no longer need action.
   - Re-checked: the dry run (above), the id and name greps (no matches), go build/vet/test (green).
+- Fix 2 (re-review, 3 findings):
+  1. H2 is now a rule: cover every negative Available in a category going to `Retired` (and the six birthday
+     categories) before hiding. The 2026-12-06 balances from MCP `get_goals` are kept as an example only, with its
+     limit noted (it lists only categories with targets). The correction note no longer says the balances come from
+     the dry run, which prints none.
+  2. Decision 6: the retired subscription targets are about $84/mo ($55.95 monthly plus about $28 annual). It's about
+     $100 with Subs - YNAB, which is renamed, not retired. The conclusion stands.
+  3. The correction paragraph moved below decision 9, so the numbered list is unbroken.
+  - Re-checked: dry run 66 changes, unresolved 0, warnings 22. The id and name greps found nothing. go build/vet/test
+    are green.
