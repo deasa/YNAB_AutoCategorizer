@@ -14,6 +14,10 @@ const (
 	// store.CategoryWithGroup has no internal flag, so the group name and the
 	// known internal names stand in for it.
 	internalGroupName = "Internal Master Category"
+	// needsAJobName is YNAB's placeholder category for money not yet given a
+	// job. It is a real (non-internal) category in the mirror, but it never
+	// says what a transaction is, so it is treated as internal.
+	needsAJobName = "Needs a job!"
 )
 
 // internalNames are YNAB's internal categories, by folded name.
@@ -22,13 +26,17 @@ var internalNames = map[string]bool{
 	fold("Uncategorized"):               true,
 	fold("Deferred Income SubCategory"): true,
 	fold("Split (Multiple Categories)"): true,
+	fold(needsAJobName):                 true,
 }
 
 // CandidateSet is the active plan's classifier targets under a policy.
 type CandidateSet struct {
 	Candidates []Candidate // by group, then name, as the store returns them
-	// SetAsides are the plan's live set-aside category names. Pass them to
-	// store.LabeledHistory as excludedNames, so they never become rules.
+	// SetAsides are the plan's live set-aside category names, plus YNAB's
+	// "Needs a job!" placeholder when the plan has it: labels on any of them say
+	// nothing about what a transaction is. Pass them to store.LabeledHistory as
+	// excludedNames, so they never become rules, block one, or count as hard
+	// negatives in calibration.
 	SetAsides []string
 	// Warnings name policy entries that match nothing in the plan. They are
 	// ignored, never created; the caller logs them. Names only, never ids.
@@ -39,8 +47,9 @@ type CandidateSet struct {
 // (store.CategoriesWithGroups). Left out: deleted or hidden categories, those in
 // a deleted or hidden group, YNAB's internal ones (Ready to Assign included),
 // the Credit Card Payments group, and the policy's set-asides. A description is
-// the policy override if there is one, else the YNAB note. Nothing is renamed or
-// created.
+// the policy override if there is one, else empty: a category's YNAB note is
+// never sent to a model (it can hold amounts and private text). Nothing is
+// renamed or created.
 func Candidates(cats []store.CategoryWithGroup, p Policy) CandidateSet {
 	var set CandidateSet
 	usedKeyword := map[string]bool{}
@@ -50,6 +59,10 @@ func Candidates(cats []store.CategoryWithGroup, p Policy) CandidateSet {
 			continue
 		}
 		present[fold(c.Name)] = true
+		if fold(c.Name) == fold(needsAJobName) {
+			set.SetAsides = append(set.SetAsides, c.Name)
+			continue
+		}
 		kw, setAside := p.setAsideKeyword(c.Name)
 		if setAside {
 			usedKeyword[kw] = true
@@ -58,10 +71,7 @@ func Candidates(cats []store.CategoryWithGroup, p Policy) CandidateSet {
 		if setAside || !Eligible(c) {
 			continue
 		}
-		desc, ok := p.description(c.Name)
-		if !ok && c.Note != nil {
-			desc = *c.Note
-		}
+		desc, _ := p.description(c.Name)
 		set.Candidates = append(set.Candidates, Candidate{Name: c.Name, Group: c.GroupName, Description: desc})
 	}
 	for _, k := range p.SetAsideKeywords {

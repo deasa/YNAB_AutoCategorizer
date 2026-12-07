@@ -17,7 +17,7 @@ type Txn struct {
 }
 
 // Candidate is a category the classifier may choose.
-type Candidate struct{ Name, Group, Description string } // Description = YNAB note or policy override
+type Candidate struct{ Name, Group, Description string } // Description = policy override, else empty; never the YNAB note
 
 // Prediction is a model's answer for one Txn.
 type Prediction struct {
