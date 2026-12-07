@@ -118,8 +118,8 @@ func TestCandidates_Exclusions(t *testing.T) {
 	if got, want := names(set.Candidates), []string{"Discretionary", "Home - Electric"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("candidates = %v, want %v", got, want)
 	}
-	if got := set.Candidates[1]; got.Group != "Home" || got.Description != "Power bill" {
-		t.Errorf("note not used as description: %+v", got)
+	if got := set.Candidates[1]; got.Group != "Home" || got.Description != "" {
+		t.Errorf("YNAB note used as description: %+v", got)
 	}
 	if set.Candidates[0].Description != "" {
 		t.Errorf("Discretionary has no policy description now: %q", set.Candidates[0].Description)
@@ -127,6 +127,42 @@ func TestCandidates_Exclusions(t *testing.T) {
 	wantSetAsides := []string{"Holiday - Christmas", "Fun - Next Trip", "Giving - Generosity", "Kids Birthdays"}
 	if !reflect.DeepEqual(set.SetAsides, wantSetAsides) {
 		t.Errorf("SetAsides = %v, want %v", set.SetAsides, wantSetAsides)
+	}
+}
+
+// A category's YNAB note can hold amounts and private text: with no policy
+// description the candidate gets an empty one, never the note.
+func TestCandidates_NoteNeverUsed(t *testing.T) {
+	note := "Target $1,234.56 by March; acct 9876"
+	c := cat("Home", "Home - Electric")
+	c.Note = &note
+	set := Candidates([]store.CategoryWithGroup{c}, Policy{Version: 1})
+	if len(set.Candidates) != 1 {
+		t.Fatalf("candidates = %+v", set.Candidates)
+	}
+	if d := set.Candidates[0].Description; d != "" {
+		t.Errorf("description = %q, want empty", d)
+	}
+}
+
+func TestCandidates_NeedsAJobIsInternal(t *testing.T) {
+	for _, name := range []string{"Needs a job!", "NEEDS A JOB!"} {
+		c := cat("Everyday", name)
+		if Eligible(c) {
+			t.Errorf("%q is Eligible", name)
+		}
+		set := Candidates([]store.CategoryWithGroup{c, cat("Everyday", "Fuel")}, Policy{Version: 1})
+		if got := names(set.Candidates); !reflect.DeepEqual(got, []string{"Fuel"}) {
+			t.Errorf("%q: candidates = %v", name, got)
+		}
+		// Excluded from labelled history, like the set-asides.
+		if !reflect.DeepEqual(set.SetAsides, []string{name}) {
+			t.Errorf("%q: SetAsides = %v", name, set.SetAsides)
+		}
+	}
+	// Not in the plan: nothing to exclude.
+	if set := Candidates([]store.CategoryWithGroup{cat("Everyday", "Fuel")}, Policy{Version: 1}); len(set.SetAsides) != 0 {
+		t.Errorf("SetAsides = %v", set.SetAsides)
 	}
 }
 

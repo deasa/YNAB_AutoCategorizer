@@ -32,7 +32,7 @@ type Policy struct {
 	// Dinner" do not match "Giving", nor "Home - Mortgage" anything. Every
 	// keyword must be the first to match some category, or Candidates warns.
 	SetAsideKeywords []string `json:"set_aside_keywords"`
-	// Descriptions override a category's YNAB note, by category name ignoring
+	// Descriptions describe categories to the model, by category name ignoring
 	// case. They steer the model at the boundaries between everyday categories.
 	Descriptions map[string]string `json:"descriptions"`
 }

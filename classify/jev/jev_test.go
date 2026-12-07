@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/deasa/YNAB_AutoCategorizer/classify"
+	"github.com/deasa/YNAB_AutoCategorizer/store"
 )
 
 const (
@@ -141,6 +142,24 @@ func TestClassify_RequestShape(t *testing.T) {
 		if p.Model != PinnedModel || len(p.Probs) != 3 || strings.Join(p.Top, ",") != "Fuel,Discretionary,Mortgage" {
 			t.Errorf("prediction = %+v", p)
 		}
+	}
+}
+
+// A category note with no policy description never reaches Jev.
+func TestClassify_NoCategoryNoteInRequest(t *testing.T) {
+	const note = "note-do-not-leak $4,321.00"
+	n := note
+	c := store.CategoryWithGroup{Name: "Home - Electric", GroupName: "Home", Note: &n}
+	set := classify.Candidates([]store.CategoryWithGroup{c}, classify.Policy{Version: 1})
+	f := &fake{answer: func(string) any { return nil }}
+	cl := newClient(t, f)
+	cl.Classify(context.Background(), txns(1), set.Candidates)
+	raw, _ := json.Marshal(f.last)
+	if f.calls.Load() == 0 || strings.Contains(string(raw), "do-not-leak $4,321") || strings.Contains(string(raw), "4,321") {
+		t.Errorf("calls %d; request = %s", f.calls.Load(), raw)
+	}
+	if got := f.last.Questions["t01"].Criteria["Home - Electric"]; got != "Group: Home." {
+		t.Errorf("criterion = %q", got)
 	}
 }
 
