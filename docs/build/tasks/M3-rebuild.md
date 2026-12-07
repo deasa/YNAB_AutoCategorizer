@@ -72,3 +72,31 @@ Guilt-Free (Guilt-free spending, Brendan fun money, Hilarie fun money).
 - [ ] go build ./... && go vet ./... && go test ./... green
 
 <!-- Builder appends ## Result and, if needed, ## Handoff below. -->
+
+## Result
+- Status: DONE
+- What changed:
+  - `docs/build/reports/M3-rebuild.md`: the owner's decisions first, then the final list (one table per CSP group), the
+    mapping of all 58 visible and 9 hidden categories, options A/B/C with a recommendation (A, in place by renaming), the
+    spec summary and hand steps H1–H6, follow-ups F1–F6, and the order of operations.
+  - `deploy/restructure/csp-2026-12.json`: new spec. 66 changes: 15 renames, 3 creates, 18 targets, 30 moves to Retired.
+- Acceptance:
+  - restructure dry run on the live plan (no `--apply`): pass. 66 changes, unresolved 0, 1 warning (Cell Phone target,
+    a hand step). `./finbot restructure --spec deploy/restructure/csp-2026-12.json`
+  - every current visible category is in the mapping: pass. 58 visible (from a GET of the live categories) plus the 9
+    hidden ones, report §2.
+  - no fun-money bucket, Irregular buffer or Auto replacement as a classifier target: pass. Marked ✗ in §1 and
+    excluded by F1's set-aside keywords `Money`/`Buffer`/`Replacement` (checked against `classify/policy.go:78`).
+  - UUID grep and people's-name grep on both files: pass (no matches).
+  - `go build ./... && go vet ./... && go test ./...`: pass.
+- Deviations from brief:
+  - The list has 21 categories, not 22: revision 3 had 20, minus 1, plus 2. Flagged as decision 2.
+  - The brief says 45 current categories; the live plan has 58 visible today.
+  - The fun-money buckets are renamed by hand in YNAB (H1): their current and agreed names contain people's names,
+    which the spec may not hold.
+  - Option A uses renames for categories whose whole history fits the new one, instead of creating every new
+    category; history follows those renames.
+- Follow-ups for backlog: F1–F6 in report §5. Close BA-27 as superseded. BA-25 is folded into H5. New owner questions:
+  report decisions 4–6 (home insurance, auto insurance, subscriptions target).
+- Docs follow-ups: delete `deploy/restructure/csp-2026-11.json` and `csp-2026-11b.json` once approved. STATE.md: fix
+  "22-category" to 21.

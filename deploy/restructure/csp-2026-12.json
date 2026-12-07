@@ -1,0 +1,359 @@
+{
+  "groups": [
+    {
+      "op": "keep-group",
+      "name": "Fixed Costs",
+      "categories": [
+        {
+          "op": "rename+move",
+          "name": "Mortgage",
+          "from": "Home - Mortgage",
+          "from_group": "Fixed Costs",
+          "target": {
+            "milliunits": 2670000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Utilities",
+          "from": "Home - Electric",
+          "from_group": "Fixed Costs",
+          "target": {
+            "milliunits": 375000
+          }
+        },
+        {
+          "op": "set-target",
+          "name": "Groceries",
+          "target": {
+            "milliunits": 950000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Fuel",
+          "from": "Gas & Transport",
+          "from_group": "Fixed Costs",
+          "target": {
+            "milliunits": 160000
+          }
+        },
+        {
+          "op": "create",
+          "name": "Medical & therapy",
+          "target": {
+            "milliunits": 360000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Lessons, school & activities",
+          "from": "Home - Kids Classes & Education",
+          "from_group": "Fixed Costs",
+          "target": {
+            "milliunits": 675000
+          }
+        },
+        {
+          "op": "create",
+          "name": "Household & personal care",
+          "target": {
+            "milliunits": 600000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Subscriptions & fees",
+          "from": "Subs - YNAB",
+          "from_group": "Fixed Costs",
+          "target": {
+            "milliunits": 225000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Gifts & celebrations",
+          "from": "Holiday - Christmas",
+          "from_group": "Savings Goals",
+          "target": {
+            "milliunits": 2500000,
+            "date": "2027-12-01"
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Irregular buffer",
+          "from": "Buffer",
+          "from_group": "Savings Goals",
+          "target": {
+            "milliunits": 150000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Larks Dues",
+          "from": "Fun - Larks Dues",
+          "from_group": "Guilt-Free",
+          "target": {
+            "milliunits": 25000,
+            "date": "2027-02-18"
+          }
+        },
+        {
+          "op": "stay",
+          "name": "Reimbursement"
+        }
+      ]
+    },
+    {
+      "op": "keep-group",
+      "name": "Investments",
+      "categories": [
+        {
+          "op": "rename+move",
+          "name": "Investing",
+          "from": "Stock Investments",
+          "from_group": "Investments",
+          "target": {
+            "milliunits": 1332000
+          }
+        }
+      ]
+    },
+    {
+      "op": "create-group",
+      "name": "Savings",
+      "categories": [
+        {
+          "op": "rename+move",
+          "name": "Giving",
+          "from": "Church - Tithing",
+          "from_group": "Giving",
+          "target": {
+            "milliunits": 875000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Travel",
+          "from": "Fun - Next Trip",
+          "from_group": "Guilt-Free",
+          "target": {
+            "milliunits": 400000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Auto repairs & expenses",
+          "from": "Auto - Repairs and Expenses",
+          "from_group": "Savings Goals",
+          "target": {
+            "milliunits": 350000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Auto replacement",
+          "from": "Auto - Replacement",
+          "from_group": "Savings Goals",
+          "target": {
+            "milliunits": 400000
+          }
+        },
+        {
+          "op": "rename+move",
+          "name": "Home improvement",
+          "from": "Home - Improvement / Maintenance",
+          "from_group": "Savings Goals",
+          "target": {
+            "milliunits": 450000
+          }
+        }
+      ]
+    },
+    {
+      "op": "keep-group",
+      "name": "Guilt-Free",
+      "categories": [
+        {
+          "op": "rename+move",
+          "name": "Guilt-free spending",
+          "from": "Dining Out",
+          "from_group": "Guilt-Free",
+          "target": {
+            "milliunits": 1400000
+          }
+        }
+      ]
+    },
+    {
+      "op": "keep-group",
+      "name": "Retired",
+      "categories": [
+        {
+          "op": "stay",
+          "name": "Discretionary"
+        },
+        {
+          "op": "stay",
+          "name": "Talk About"
+        },
+        {
+          "op": "stay",
+          "name": "Needs a job!"
+        },
+        {
+          "op": "move",
+          "name": "Home - Highland City Utilities",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Home - Natural Gas",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Home - Internet",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Home - Cell Phone",
+          "from_group": "Fixed Costs",
+          "no_target": true
+        },
+        {
+          "op": "move",
+          "name": "Home - Insurance",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Auto - Insurance",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Home - Lawn Service",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Household & Kids",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Amazon Prime",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Spotify",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Disney+",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Canva",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Google Domains Website",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - TrainerRoad",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Google One",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Bark",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - GoPro",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Subs - Point.Me",
+          "from_group": "Fixed Costs"
+        },
+        {
+          "op": "move",
+          "name": "Shopping",
+          "from_group": "Guilt-Free"
+        },
+        {
+          "op": "move",
+          "name": "Voice Lessons",
+          "from_group": "Guilt-Free"
+        },
+        {
+          "op": "move",
+          "name": "Business Bike ",
+          "from_group": "Guilt-Free"
+        },
+        {
+          "op": "move",
+          "name": "Church - Fast Offerings",
+          "from_group": "Giving"
+        },
+        {
+          "op": "move",
+          "name": "Giving - Generosity",
+          "from_group": "Giving"
+        },
+        {
+          "op": "move",
+          "name": "Retirement",
+          "from_group": "Investments"
+        },
+        {
+          "op": "move",
+          "name": "Mortgage Payoff",
+          "from_group": "Investments"
+        },
+        {
+          "op": "move",
+          "name": "Wise - Buffer",
+          "from_group": "Savings Goals"
+        },
+        {
+          "op": "move",
+          "name": "Wise - Emergency Preparedness",
+          "from_group": "Savings Goals"
+        },
+        {
+          "op": "move",
+          "name": "Wise - Medical & Dental",
+          "from_group": "Savings Goals"
+        },
+        {
+          "op": "move",
+          "name": "Home - Tech / Computer Replacement",
+          "from_group": "Savings Goals"
+        },
+        {
+          "op": "move",
+          "name": "Holiday - Halloween",
+          "from_group": "Savings Goals"
+        }
+      ]
+    }
+  ]
+}
