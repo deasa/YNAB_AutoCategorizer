@@ -192,30 +192,36 @@
       "categories": [
         {
           "op": "stay",
-          "name": "Discretionary"
+          "name": "Discretionary",
+          "no_target": true
         },
         {
           "op": "stay",
-          "name": "Talk About"
+          "name": "Talk About",
+          "no_target": true
         },
         {
           "op": "stay",
-          "name": "Needs a job!"
+          "name": "Needs a job!",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Home - Highland City Utilities",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Home - Natural Gas",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Home - Internet",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
@@ -226,132 +232,158 @@
         {
           "op": "move",
           "name": "Home - Insurance",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Auto - Insurance",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Home - Lawn Service",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Household & Kids",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Amazon Prime",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Spotify",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Disney+",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Canva",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Google Domains Website",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - TrainerRoad",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Google One",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Bark",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - GoPro",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Subs - Point.Me",
-          "from_group": "Fixed Costs"
+          "from_group": "Fixed Costs",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Shopping",
-          "from_group": "Guilt-Free"
+          "from_group": "Guilt-Free",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Voice Lessons",
-          "from_group": "Guilt-Free"
+          "from_group": "Guilt-Free",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Business Bike ",
-          "from_group": "Guilt-Free"
+          "from_group": "Guilt-Free",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Church - Fast Offerings",
-          "from_group": "Giving"
+          "from_group": "Giving",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Giving - Generosity",
-          "from_group": "Giving"
+          "from_group": "Giving",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Retirement",
-          "from_group": "Investments"
+          "from_group": "Investments",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Mortgage Payoff",
-          "from_group": "Investments"
+          "from_group": "Investments",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Wise - Buffer",
-          "from_group": "Savings Goals"
+          "from_group": "Savings Goals",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Wise - Emergency Preparedness",
-          "from_group": "Savings Goals"
+          "from_group": "Savings Goals",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Wise - Medical & Dental",
-          "from_group": "Savings Goals"
+          "from_group": "Savings Goals",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Home - Tech / Computer Replacement",
-          "from_group": "Savings Goals"
+          "from_group": "Savings Goals",
+          "no_target": true
         },
         {
           "op": "move",
           "name": "Holiday - Halloween",
-          "from_group": "Savings Goals"
+          "from_group": "Savings Goals",
+          "no_target": true
         }
       ]
     }

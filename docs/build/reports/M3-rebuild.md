@@ -16,17 +16,22 @@ explicit go on the exact printed list. Nothing has been applied.
 3. **Reimbursement goes in Fixed Costs**, where it already is, so it needs no change. An unpaid reimbursement is a cost
    someone else will pay back. It doesn't build toward a goal, so it isn't Savings. It nets to $0 over time, so it
    gets no target. It is a classifier target. Confirm.
-4. **Home insurance.** `Home - Insurance` has a target of $8,000 by 2027-06-28, but nothing was spent from it in the
+4. **Home insurance.** `Home - Insurance` has a target of $800 by 2027-06-28, but nothing was spent from it in the
    last 12 months. If the premium is paid through mortgage escrow, retire it, since Mortgage covers it. If it is billed
-   directly, add "home insurance premium" to Mortgage's description and about $667/mo to Mortgage's target. Which is it?
-5. **Auto insurance.** `Auto - Insurance` has a target of $7,660 by 2027-02-11. The clean-room list gives Auto repairs &
-   expenses $350/mo in total, based on about $1,300 of insurance in February. One of them is wrong. Which?
-6. **Subscriptions & fees at $225/mo.** The retired subscription targets add up to about $4,200 a year (about $350/mo):
-   Amazon Prime $1,490.80 by Aug, Disney+ $1,719.10 by Aug, domains $120 by Jul, plus about $72/mo of monthly ones.
-   Raise the target, or confirm those amounts are stale.
+   directly, add "home insurance premium" to Mortgage's description and about $67/mo to Mortgage's target. Which is it?
+5. **Auto insurance (no action needed unless you disagree).** `Auto - Insurance` has a target of $766 by 2027-02-11,
+   which looks like one 6-month premium. History shows about $1,300 in February and $800 in August. The new Auto
+   repairs & expenses target of $350/mo was set from that history, so it already covers insurance.
+6. **Subscriptions & fees at $225/mo (no action needed).** The retired subscription targets come to about $100/mo:
+   Amazon Prime $149.08 by Aug, Disney+ $171.91 by Aug, domains $12 by Jul (about $28/mo together), plus about $72/mo
+   of monthly ones. $225 also covers card fees and interest, and matches the $221/mo seen in history.
 7. **Categories with no clear home** (§2, flagged): emergency preparedness and tech/computer replacement go to
-   Household & personal care. Medical & dental (savings) goes to Medical & therapy, and its $25,000 goal is dropped.
+   Household & personal care. Medical & dental (savings) goes to Medical & therapy, and its $2,500 goal is dropped.
    Confirm.
+
+*Correction (fix 1):* the first version of this report misread YNAB's milliunits as cents in decisions 4–7 and
+hand step H2, so every target and balance quoted there was 10 times too high. The figures above and in §4 are now
+taken from the restructure dry run's own output.
 8. **The two fun-money buckets** are named after people, and this repo keeps names out of its files. So the spec leaves
    them alone, and you rename them by hand in YNAB (hand step H1). If you'd rather the spec do it, pick names without
    people's names (for example "Fun money 1" and "Fun money 2").
@@ -101,7 +106,7 @@ calibration alias map (F3) reads it as X.
 | Home - Insurance | Mortgage, or retire (**flag**, decision 4) | retire | 0 |
 | Auto - Insurance | Auto repairs & expenses (**flag**, decision 5) | retire | 0 |
 | Home - Lawn Service | Home improvement | retire | 2 / $159.26 |
-| Gas & Transport | Fuel | rename | 0 |
+| Gas & Transport | Fuel | rename (older lines are mixed, see note) | 0 |
 | Groceries | Groceries | stays (new target) | 0 |
 | Household & Kids | split: Household & personal care / Lessons, school & activities (no clean alias: label it) | retire | 0 |
 | Home - Kids Classes & Education | Lessons, school & activities | rename | 2 / $68.76 |
@@ -132,7 +137,7 @@ calibration alias map (F3) reads it as X.
 | Buffer | Irregular buffer | rename, move to Fixed Costs | 0 |
 | Wise - Buffer | Irregular buffer | retire | 0 |
 | Wise - Emergency Preparedness | Household & personal care (**flag**, decision 7) | retire | 0 |
-| Wise - Medical & Dental | Medical & therapy (**flag**: its $25,000 goal is dropped) | retire | 2 / $77.64 |
+| Wise - Medical & Dental | Medical & therapy (**flag**: its $2,500 goal is dropped) | retire | 2 / $77.64 |
 | Auto - Repairs and Expenses | Auto repairs & expenses | rename, move to Savings | 8 / $348.85 |
 | Auto - Replacement | Auto replacement | rename, move to Savings | 0 |
 | Home - Improvement / Maintenance | Home improvement | rename, move to Savings | 1 / $212.54 |
@@ -161,6 +166,10 @@ Subscription, Canva (old), Home - Clothing, Subs - Costco Membership, 2019 Disne
 `True Expenses`. For the alias map: Riverton → Utilities, the two trips and Disneyland → Travel, Audible and both
 Canva/Costco/Subscriptions → Subscriptions & fees, Clothing → Household & personal care, Kids → none (label it).
 
+**Gas & Transport note:** its old description also covered rideshare, tolls and transit. The rename carries every
+older line into Fuel's history. There are none in the last 12 months, and older ones weren't counted. F3 and the
+labelling session should treat pre-window Gas & Transport lines as mixed: no alias, so they go to the label pool.
+
 **No clear home with real spending:** none beyond Discretionary and Talk About (154 lines), which can only be sorted by
 a person: the labelling session. The flags above (home insurance, auto insurance, emergency preparedness, tech
 replacement, medical savings) are categories with targets but little or no spending.
@@ -169,14 +178,15 @@ replacement, medical savings) are categories with targets but little or no spend
 
 | | A. In place (recommended) | B. A + recategorize history | C. Fresh Start |
 |---|---|---|---|
-| YNAB | 66 API changes plus hand steps. Bank links, plan id, payees and history all stay. Renamed categories take their history with them (38 lines in 12 months). Retired ones are hidden but keep their history. | A, plus re-pointing the past transactions that sit in retired categories to new ones | A new plan copied from today's: accounts, linked balances, Direct Import connections (no relinking), scheduled transactions, targets, notes, payees and **the old categories** carry over. Transaction history and assigned money do not, and the money starts in Ready to Assign. The old plan is archived but fully readable. |
+| YNAB | 66 API changes plus hand steps. Bank links, plan id, payees and history all stay. Renamed categories take their history with them (38 lines in 12 months). Retired ones are hidden but keep their history. | A, plus re-pointing the past transactions that sit in retired categories to new ones | A new plan copied from today's: accounts, linked balances, Direct Import connections (no relinking), scheduled transactions, targets, notes, payees and **the old categories** carry over. Transaction history and assigned money do not, and the money starts in Ready to Assign. The old plan is archived but fully readable. *(From YNAB's article as published 2026-12-03, read 2026-12-06 through its markdown export; not tested on a real plan.)* |
 | Still needs the restructure? | it is the restructure | yes | **yes**: the new plan starts with today's 58 categories, so the same spec runs against the new plan id |
 | finbot | No code change from the restructure itself. Policy and alias map follow-ups (§5). The candidates hash changes, so calibrate afterwards (that was already planned). | Needs a new write path (below) | New `YNAB_BUDGET_ID`: full export of the new plan. The MCP tools read only the active plan, so spending history, snapshot averages and income events restart from zero. human_locks, decisions, questions, write_log, `tag-account` tags (18 accounts, by account id) and the import and alert cursors all belong to the old plan: re-tag, and expect a quiet first month of alerts. The old plan becomes a label plan through `sync --archived` (it has `Discretionary`). |
 | History | All kept, readable in YNAB under the old names. The alias map covers calibration. | Rewritten in YNAB | Split across two plans |
 | Risk | Low: 66 category-only writes, guarded by `--confirm-live`, the run cap and the hourly budget. No transaction is touched. | High (below) | Medium: an account-level change that's hard to undo, and loses MCP continuity |
 
-**B in numbers.** In the last 12 months, 174 categorized lines sit in categories that would be retired. 154 of them
-(Discretionary, Talk About) have no mechanical mapping, so only about 20 could be moved automatically. One bulk PATCH
+**B in numbers.** In the last 12 months, 172 categorized lines sit in categories that would be retired (§2). 154 of
+them (Discretionary, Talk About) have no mechanical mapping, so only 18 could be moved automatically. The two
+fun-money lines aren't counted: those categories are renamed, not retired. One bulk PATCH
 carries many transactions, so B costs only a few requests out of the 200/hr. **But nothing can do it today.**
 `writer.Apply` refuses outside `auto`, refuses anything dated before `CLASSIFY_AUTO_SINCE` (by design, never the
 backlog), and skips locked rows. Every human-categorized approved row has a `first_touch` lock, and those are exactly
@@ -193,7 +203,8 @@ is no positive balance to move. Under C all assigned money would go back to Read
 ## 4. The spec: `deploy/restructure/csp-2026-12.json`
 
 `./finbot restructure --spec deploy/restructure/csp-2026-12.json` (live plan, no `--apply`), run 2026-12-06:
-**66 changes, unresolved: 0, warnings: 1** (Home - Cell Phone's target, removed by hand). That's 67 requests with the
+**66 changes, unresolved: 0, warnings: 22**. Every warning is a retired category that still has a target, listed
+for removal by hand (H3). That's 67 requests with the
 GET, under the run cap of 100. It needs 120 or more left on the token's hour when applied, so pass `--used`. The
 changes:
 - **Renames:** 7 in place (Mortgage, Utilities, Fuel, Lessons, Subscriptions & fees, Investing, Guilt-free
@@ -202,15 +213,26 @@ changes:
 - **New:** the group `Savings`, and the categories Medical & therapy and Household & personal care.
 - **Targets:** 18. **Moves to `Retired`:** 30.
 
+**Retired targets.** Every category moved to `Retired`, plus the three that already sit there, is marked
+`no_target`. The API can't clear a target, so the dry run lists the 22 that still have one under "Check in YNAB"
+(for example Home - Insurance $800, Auto - Insurance $766, Wise - Medical & Dental $2,500). The 11 others print "has
+no target". The first version marked only Home - Cell Phone. That was not a policy on retired targets. Cell Phone was
+the only retired category with a past target date (2026-11-27), and without `no_target` the restructure would have
+spent a write rolling that date forward. The six birthday categories can't be in the spec (they're named after
+people), so their targets are also cleared by hand in H3. This matters because `DB.Goals` (store/snapshot_read.go)
+checks only the category's own hidden flag, not its group's. So until the targets are gone, or F7 lands, MCP
+`get_goals` would still list these as live goals.
+
 The spec is in the existing format (`cmd/restructure.go`) and holds no ids and no people's names. Re-run the dry run on
 the day you apply: the count must still be 66, or the difference explained.
 
 **Hand steps in YNAB the format can't express** (after `--apply`, before finbot's next policy deploy):
 - H1. Rename each `Fun - ‹adult› Under The Radar` to `‹adult› fun money`, and set its target to $150/mo.
-- H2. Cover December's overspending before hiding anything. On 2026-12-06: Discretionary −$1,859.20 and Home - Cell
-  Phone −$164.60, both being retired. Travel (−$2,150.00), Auto repairs & expenses (−$687.30), Lessons (−$343.80) and
-  Utilities (−$131.10) keep their balances.
-- H3. Remove the target on Home - Cell Phone (the API can't clear one).
+- H2. Cover December's overspending before hiding anything. On 2026-12-06: Discretionary −$185.92 and Home - Cell
+  Phone −$16.46, both being retired. Travel (−$215.00), Auto repairs & expenses (−$68.73), Lessons (−$34.38) and
+  Utilities (−$13.11) keep their balances.
+- H3. Remove the targets on the 22 retired categories the dry run lists under "Check in YNAB" (the API can't clear
+  one), and on the six birthday categories in `Savings Goals`.
 - H4. Check the target types. The API sets an amount and a date, not the cadence. Irregular buffer: $150/mo up to
   $3,000. Gifts: $2,500 by Dec 1, yearly. Larks Dues: $25 every 3 months. Giving: monthly, no due date. New targets on
   Medical & therapy and Household & personal care: monthly "needed for spending".
@@ -230,13 +252,15 @@ In order. None of them writes to YNAB.
 | F4 | `manual_labels` and `finbot label` | M3-jevctx §5: migration, sampler (reusing `calibrate.route`), CLI prompt loop on the Mac against a DB copy, `finbot labels export/import`. A manual label outranks YNAB's category. | builder (+ review) |
 | F5 | `finbot sync --archived` on hoid | GETs only. Fills `plan_scan` so archived history feeds labels and calibration. | sup, with the owner's OK |
 | F6 | Store rules | **Costco, Walmart, Smith's → Groceries** and **Target, Amazon → Household**: description (F1) plus labels. Unanimous payee rules (3 or more labels) then form by themselves, so no code. Smith's Fuel and Costco Gas normalize to different payees from the stores, so their rules stay separate. **Amazon Nov 15–Dec 24 → Gifts**: description first. Amazon's labels will be mixed, so no payee rule fires and Jev has to read the date. If dry run shows misses, add a small seasonal policy rule (needs code: a payee, date window and category entry checked before the model). | F1; code only if needed |
+| F7 | Goals ignores hidden groups | `store/snapshot_read.go` `Goals` (MCP `get_goals`): leave out, or flag as hidden, categories whose group is hidden, the way `classify.Eligible` already does. It backs up H3, so a target missed by hand doesn't show as a live goal. Tests. | builder |
 
 ## 6. Order of operations, from today to `CLASSIFY_MODE=auto`
 
 Steps marked **LIVE** write to the live plan.
 
 1. **Owner:** decisions 1–9 above.
-2. **sup:** dispatch F1–F4 (they can run in parallel; F4 after F3's alias shape is settled). Delete the two old specs
+2. **sup:** dispatch F1–F4 and F7 (they can run in parallel; F4 after F3's alias shape is settled). Merge F1 and F2,
+   but don't deploy them yet: before the apply they describe categories that don't exist. Delete the two old specs
    (decision 9).
 3. **sup, with the owner's OK:** F5, `finbot sync --archived` on hoid (GETs only).
 4. **Owner:** labelling session with `finbot label` on the Mac: about 300 rows, 35–45 minutes, against the §1 names.
@@ -245,13 +269,18 @@ Steps marked **LIVE** write to the live plan.
 6. **Owner: go** on that list. Then **LIVE:** `finbot restructure --spec deploy/restructure/csp-2026-12.json --apply
    --confirm-live --used <n>`, run by sup or the owner.
 7. **Owner, LIVE by hand in YNAB:** H1–H6.
-8. **sup:** deploy F1–F4. Dry run carries on against the new list. Import the labels to hoid.
+8. **sup, the same day as step 6:** deploy F1, F2 and F7 (F3 and F4 too, if they're merged). Import the labels to
+   hoid. Until this deploy, hoid's dry run uses policy v2 against the new names. Its `Giving` keyword hides the new
+   Giving target, and the renamed targets fall back to their YNAB notes. So the questions and `dry-run-report` numbers
+   from between the apply and this deploy are noise. Nothing is written, since the mode is `dry_run`.
 9. **sup:** `finbot calibrate` (Jev calls, no YNAB writes), commit `calibration.json`, deploy.
-10. **Dry run for at least a week:** `finbot dry-run-report`, judged against the new labels.
+10. **Dry run for at least a week:** `finbot dry-run-report`, judged against the new labels. Leave out decisions made
+    before the step-8 deploy, and count the week from that deploy.
 11. **Owner:** close BA-24 (unapproved, already-categorized rows), then choose `CLASSIFY_MODE=auto` and
     `CLASSIFY_AUTO_SINCE`. **LIVE:** from then on, finbot writes categories on new transactions.
 
 Steps 6 and 7 are best done together, early in a month, so that the month's assignments start in the new categories.
 
 Sources: YNAB, "Plan Resets and Fresh Starts in YNAB" (updated 2026-12-03),
-https://support.ynab.com/en_us/plan-resets-and-fresh-starts-HkXYR_c0q
+https://support.ynab.com/en_us/plan-resets-and-fresh-starts-HkXYR_c0q. The HTML page renders through JavaScript; the
+text was read from https://support.ynab.com/en_us/plan-resets-and-fresh-starts-HkXYR_c0q.md on 2026-12-06.

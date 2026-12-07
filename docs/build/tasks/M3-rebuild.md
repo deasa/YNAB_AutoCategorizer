@@ -81,8 +81,9 @@ Guilt-Free (Guilt-free spending, Brendan fun money, Hilarie fun money).
     spec summary and hand steps H1–H6, follow-ups F1–F6, and the order of operations.
   - `deploy/restructure/csp-2026-12.json`: new spec. 66 changes: 15 renames, 3 creates, 18 targets, 30 moves to Retired.
 - Acceptance:
-  - restructure dry run on the live plan (no `--apply`): pass. 66 changes, unresolved 0, 1 warning (Cell Phone target,
-    a hand step). `./finbot restructure --spec deploy/restructure/csp-2026-12.json`
+  - restructure dry run on the live plan (no `--apply`): pass. 66 changes, unresolved 0, 22 warnings (fix 1: every
+    retired category is marked `no_target`; the 22 that still have a target are listed for removal by hand, H3).
+    `./finbot restructure --spec deploy/restructure/csp-2026-12.json`
   - every current visible category is in the mapping: pass. 58 visible (from a GET of the live categories) plus the 9
     hidden ones, report §2.
   - no fun-money bucket, Irregular buffer or Auto replacement as a classifier target: pass. Marked ✗ in §1 and
@@ -97,6 +98,20 @@ Guilt-Free (Guilt-free spending, Brendan fun money, Hilarie fun money).
   - Option A uses renames for categories whose whole history fits the new one, instead of creating every new
     category; history follows those renames.
 - Follow-ups for backlog: F1–F6 in report §5. Close BA-27 as superseded. BA-25 is folded into H5. New owner questions:
-  report decisions 4–6 (home insurance, auto insurance, subscriptions target).
+  report decision 4 (home insurance). Decisions 5 and 6 need no action since the fix-1 correction.
 - Docs follow-ups: delete `deploy/restructure/csp-2026-11.json` and `csp-2026-11b.json` once approved. STATE.md: fix
   "22-category" to 21.
+- Fix 1 (review ../_reviews/M3-rebuild.md, 5 findings):
+  1. Retired targets: option (b). All 33 `Retired` entries in the spec are `no_target`, so the dry run lists the 22
+     with a target (H3 now covers them plus the six birthday categories). Option (c) is follow-up F7: `Goals` ignores
+     categories in hidden groups. The report says why Cell Phone was the only one before: its past target date would
+     have made the restructure roll it forward.
+  2. §6: F1/F2 (and F7) are deployed the same day as the apply (step 8). The window from the apply to the deploy is
+     left out of the dry-run judgement (step 10).
+  3. §3: 172 retired lines, 18 movable (the 2 fun-money lines were counted by mistake).
+  4. §3/Sources: the Fresh Start facts are marked as from YNAB's article (2026-12-03), read through its `.md` export,
+     not tested.
+  5. §2: a note that pre-window Gas & Transport lines are mixed (no alias; they go to the label pool).
+  - Also fixed (not in the review): the first report misread milliunits, so every target and balance in decisions
+    4–7 and H2 was 10 times too high. Corrected from the dry-run output. Decisions 5 and 6 no longer need action.
+  - Re-checked: the dry run (above), the id and name greps (no matches), go build/vet/test (green).
