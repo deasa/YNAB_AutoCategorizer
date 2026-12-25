@@ -4,6 +4,7 @@ Updated: 2026-12-06 by sup (seventh session; M3-rebuild merged)
 
 ## Now
 - Milestone: **M3 — Classifier + Slack: ACTIVE** (Brendan said "continue" 2026-11-08). M2 complete 2026-11-08, M1 2026-11-01.
+- **2026-12-24 ~09:47 MST: hoid DOWN** (no ping/ssh from the LAN; MCP tunnel 502). Last seen healthy 2026-12-23. finbot not syncing or importing. Needs a power-cycle or network check by Brendan; sup notified 12-24, checks daily at 09:17.
 - 2026-11-11: sup copied `CLAUDE_CODE_OAUTH_TOKEN` from hoid ~/finbot/.env into the main `.env` (unprinted; handoff item before M3-17).
 - 2026-11-11 (sup, M3-14a question): `SLACK_USERS` names map to store labels brendan→brendan, hilarie→wife (`wife` also accepted); other names are a config error. No `.env` change.
 - 2026-11-11 (Brendan, BA-21): while agy is out of quota, reviews use a fresh Claude Opus 5.5 pane (`rev`) following REVIEWER.md; switch back to agy when its quota resets (~2026-11-15).
